@@ -54,9 +54,10 @@ If your harness has no subagent tool, stop and tell the user: a review in the sa
 3.  **Parallel Goldfish Reviews**: You **MUST** evaluate the feature concept
     across specialized Goldfish lenses simultaneously to prevent sequential bias
     and maximize critique breadth.
-4.  **Plain-English Standard**: You **MUST** write all concepts briefs, RFC
-    summaries, and communications in simple, direct, jargon-free plain English.
-    Explain technical mechanisms directly. Do not summarize away substance or
+4.  **Bahasa Indonesia Standard**: You **MUST** write all concepts briefs, RFC
+    summaries, and communications in simple, direct, jargon-free **Bahasa Indonesia**
+    (technical terms, code identifiers, and file paths may remain in English where
+    more precise). Explain technical mechanisms directly. Do not summarize away substance or
     rely on buzzwords. Do not use ungrounded promotional adjectives (e.g.,
     *seamless*, *robust*, *blazingly fast*) or decorative adverbs (e.g.,
     *seamlessly*, *effortlessly*, *literally*, *drastically*, *obviously*).
@@ -186,11 +187,11 @@ The `concepts_brief.md` artifact follows this structure:
 
 ## Overview
 
-[High-level summary of the feature, target user, and core value proposition written in plain English.]
+[High-level summary of the feature, target user, and core value proposition written in clear Bahasa Indonesia.]
 
 ## Analysis
 
-[Cohesive analysis found by review lenses written in plain English.]
+[Cohesive analysis found by review lenses written in clear Bahasa Indonesia.]
 
 ## Goals vs. Non-Goals
 

@@ -42,7 +42,7 @@ implement the specifications described by those designs or READMEs.
         or what matches. If the code matches the design perfectly, output "No
         drift detected."
 
-4.  **Report**: Produce a single report listing all discrepancies found.
+4.  **Report**: Produce a single report in clear **Bahasa Indonesia** (keeping technical identifiers and file paths intact) listing all discrepancies found.
 
     *   Append the analysis for each file to `docs/drift/{YYYY-MM-DD}_DRIFT_REPORT.md`
         using your file-writing tool (creating `docs/drift/` if needed; never in the project root directory).

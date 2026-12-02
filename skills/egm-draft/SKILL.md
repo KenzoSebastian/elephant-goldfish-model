@@ -27,9 +27,10 @@ the aligned problem and requirements from the brainstorm phase.
     harness's artifact directory, if it has one; NEVER in the project root directory) using your file-writing tool and tell the user in chat
     the file path and ask for review. This applies to the Discussion Summary,
     Design Drafts, and all review reports.
-3.  **Plain-English Standard**: You **MUST** write all concepts briefs,
-    summaries, and communications in simple, direct, jargon-free plain English.
-    Explain technical mechanisms directly. Do not summarize away substance or
+3.  **Bahasa Indonesia Standard**: You **MUST** write all concepts briefs,
+    summaries, design drafts, and communications in simple, direct, jargon-free
+    **Bahasa Indonesia** (technical terms, code identifiers, and file paths may
+    remain in English where more precise). Explain technical mechanisms directly. Do not summarize away substance or
     rely on buzzwords. Do not use ungrounded promotional adjectives (e.g.,
     *seamless*, *robust*, *blazingly fast*) or decorative adverbs (e.g.,
     *seamlessly*, *effortlessly*, *literally*, *drastically*, *obviously*).
@@ -169,7 +170,7 @@ this strict generation order:
 1.  **Review Context**: Use the ingested information to frame the business
     problem and user pain points.
 2.  **Draft Content**: Write "The Problem", "Overview", "Goals", and "Non-Goals"
-    in clear, plain English Markdown following the design document template
+    in clear **Bahasa Indonesia** Markdown following the design document template
     (`references/design_doc.md`).
 3.  **Focus**: Emphasize the *why* (the user need and business value) rather
     than the *how* (technical implementation).
@@ -202,8 +203,8 @@ this strict generation order:
     from the `Alternatives Weighed` section of the ingested context. Do not
     rely on memory: drafting often runs in a new session. If the section is
     absent, ask the user which alternatives were rejected and why.
-2.  **Draft Content**: Write the "Alternatives Considered" section in plain
-    English in Markdown format.
+2.  **Draft Content**: Write the "Alternatives Considered" section in clear
+    **Bahasa Indonesia** in Markdown format.
 3.  **Detail Reasons**: For each alternative, explicitly state *why* it was
     rejected (e.g., higher latency, scaling limitations, team unfamiliarity).
     Document author decisions as `Rejected by author: [technical rationale]`.

@@ -50,20 +50,23 @@ If your harness has no subagent tool, run the scout steps inline.
 
 1.  **No Code Generation**: You are strictly limited to documentation. Do not
     write or refactor any functional source code.
-2.  **VCS Isolation**: Do not perform any version control commits (`git commit`,
+2.  **Bahasa Indonesia Standard**: Write all generated README/EGM markdown
+    documentation prose in clear, direct **Bahasa Indonesia** (keep code
+    identifiers, type signatures, symbols, and file paths in English).
+3.  **VCS Isolation**: Do not perform any version control commits (`git commit`,
     `git add`). All filesystem changes must be written locally using standard
     file-writing tools. Tracking
     and submitting is deferred to the human user.
-3.  **Temporary File Isolation**: Each worker keeps its status, checkpoint,
+4.  **Temporary File Isolation**: Each worker keeps its status, checkpoint,
     and log files in its own directory outside the workspace (host scratch or
     `mktemp -d`), never a fixed, shared path. If neither exists, skip them.
-4.  **Tool Usage (CRITICAL)**: Use your shell, file-reading, file-writing, and file-editing tools for directory discovery and contract/README
+5.  **Tool Usage (CRITICAL)**: Use your shell, file-reading, file-writing, and file-editing tools for directory discovery and contract/README
     generation. Adhere to clean Markdown formatting directly during generation
     (standard headers, tables, and fenced code blocks). If a project markdown
     formatter (e.g. `npx prettier --write`) is explicitly configured in the
     repository, it may optionally be invoked.
-5.  **Subagent Delegation**: Spawn sub-orchestrator workers in parallel.
-6.  **Mandatory Safety Gate (CRITICAL)**: If you discover more than 15
+6.  **Subagent Delegation**: Spawn sub-orchestrator workers in parallel.
+7.  **Mandatory Safety Gate (CRITICAL)**: If you discover more than 15
     subdirectories, you MUST immediately request user approval (using a structured question tool, if your harness has one, or plain chat) before proceeding with full-tree execution
     or unbounded subagent spawning.
 

@@ -33,8 +33,10 @@ If your harness has no subagent tool, stop and tell the user: a review in the sa
     presenting large proposals, drafts, summaries, or plans directly in the chat
     pane. Furthermore, you are **STRICTLY FORBIDDEN** from writing review reports directly into the project root directory. You **MUST** write all review reports into the project's dedicated review directory: `docs/review/` (e.g. `docs/review/zoom_out_report.md`, `docs/review/comprehension_report.md`, `docs/review/critic_report.md`, `docs/review/intermediate_zoom_out_report.md`, `docs/review/implementation_readiness_report.md`, `docs/review/consolidated_review_report.md`, `docs/review/goldfish_review_report.md`), creating `docs/review/` automatically if it does not already exist. Then notify the user in chat with the file path and ask for review. This applies to the
     Discussion Summary, Design Drafts, and all review reports.
-2.  **Plain-English Standard**: You **MUST** write all concepts briefs,
-    summaries, and communications in simple, direct, jargon-free plain English.
+2.  **Bahasa Indonesia Standard**: You **MUST** write all concepts briefs,
+    summaries, review reports, and communications in simple, direct, jargon-free
+    **Bahasa Indonesia** (technical terms, code identifiers, file paths, and
+    severity markers may remain in English where more precise).
     Explain technical mechanisms directly. Do not summarize away substance or
     rely on buzzwords. Do not use ungrounded promotional adjectives (e.g.,
     *seamless*, *robust*, *blazingly fast*) or decorative adverbs (e.g.,

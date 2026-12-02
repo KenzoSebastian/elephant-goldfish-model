@@ -26,6 +26,12 @@
     one question or request for clarification, wait for the user's response, and
     only then proceed. Do not bundle questions or present a list of questions
     for the user to answer at once.
+*   **Indonesian Output Standard (MANDATORY)**: All generated markdown
+    artifacts (`concepts_brief.md`, `design_draft.md`, all review reports in
+    `docs/review/*.md`, `*_DRIFT_REPORT.md`, and bootstrapped `README.md` files)
+    and all user-facing communications MUST be written in clear, direct,
+    natural **Bahasa Indonesia**. Technical terms, code identifiers, file paths,
+    and severity markers may remain in English where more precise.
 *   **NO SUMMARIES (CRITICAL)**: You MUST NOT include a "Summary of work",
     "Status", "Adherence", or "Rule checklist" in your final response. Respond
     only with the technical content and next steps.
