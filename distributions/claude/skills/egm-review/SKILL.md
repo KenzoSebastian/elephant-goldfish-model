@@ -29,11 +29,9 @@ If your harness has no subagent tool, stop and tell the user: a review in the sa
 
 ## Execution Constraints (CRITICAL)
 
-1.  **Artifact-First Delivery (MANDATORY)**: You are **STRICTLY FORBIDDEN** from
+1.  **Artifact-First Delivery & Dedicated Review Folder (MANDATORY)**: You are **STRICTLY FORBIDDEN** from
     presenting large proposals, drafts, summaries, or plans directly in the chat
-    pane. You **MUST** write them to the working directory (or your harness's
-    artifact directory, if it has one) using your file-writing tool and then
-    tell the user in chat the file path and ask for review. This applies to the
+    pane. Furthermore, you are **STRICTLY FORBIDDEN** from writing review reports directly into the project root directory. You **MUST** write all review reports into the project's dedicated review directory: `docs/review/` (e.g. `docs/review/zoom_out_report.md`, `docs/review/comprehension_report.md`, `docs/review/critic_report.md`, `docs/review/intermediate_zoom_out_report.md`, `docs/review/implementation_readiness_report.md`, `docs/review/consolidated_review_report.md`, `docs/review/goldfish_review_report.md`), creating `docs/review/` automatically if it does not already exist. Then notify the user in chat with the file path and ask for review. This applies to the
     Discussion Summary, Design Drafts, and all review reports.
 2.  **Plain-English Standard**: You **MUST** write all concepts briefs,
     summaries, and communications in simple, direct, jargon-free plain English.
@@ -67,6 +65,7 @@ If your harness has no subagent tool, stop and tell the user: a review in the sa
     strictly one question (`len(questions) == 1`), be the sole tool call in the
     turn, and provide clear, action-oriented options without `(Recommended)`
     prefixes.
+12. **Automated Post-Implementation Cleanup (MANDATORY)**: Review report markdown files are ephemeral review-stage artifacts. Once the reviewed design/plan is completely implemented, verified, and approved (or when the implementation phase concludes), the agent **MUST** automatically delete all review report markdown files (`docs/review/*.md`) and remove the `docs/review/` directory itself without requiring manual cleanup prompts from the user.
 
 ## Inputs
 
@@ -249,10 +248,10 @@ plain chat):
 2.  **Resolution Semantics (Option 1 for Stages 7 and 9)**:
     *   **Hand-off to Resolver**: The agent invokes `egm-resolve` in the primary
         Elephant context window on the target range (`FeatureRange` or
-        `DetailedRange`), passing the parsed findings from `critic_report.md` or
-        `implementation_readiness_report.md`.
+        `DetailedRange`), passing the parsed findings from `docs/review/critic_report.md` or
+        `docs/review/implementation_readiness_report.md`.
     *   **Resolution Workflow**: The Elephant classifies each finding (`PROPOSE
-        FIX` vs `CONTEST`), writes `goldfish_review_report.md`, and executes
+        FIX` vs `CONTEST`), writes `docs/review/goldfish_review_report.md` (in `docs/review/`, never in root), and executes
         approved edits on `TargetFile` via file editing tools.
     *   **Convergence**: After applying fixes, re-read `TargetFile` to
         recalculate line bounds, and either advance to the next stage or re-run
@@ -278,36 +277,35 @@ plain chat):
 
 1.  **Uninterrupted Stage Execution**: Execute all five review stages in
     sequence without interactive checkpoint pauses between steps. For each
-    stage, write the individual report file to the working directory (or your
-    harness's artifact directory, if it has one). Pass `GoldfishContext` to
+    stage, write the individual report file to `docs/review/` (creating `docs/review/` if needed; never in the project root directory). Pass `GoldfishContext` to
     every step except Step 6.
     *   **Step 5 (Initial Zoom Out)**: Spawn `egm-synthesizer` (or direct
         subagent) with `Reviewers: [egm-zoom-out]` on `full file` → write
-        `zoom_out_report.md`.
+        `docs/review/zoom_out_report.md`.
     *   **Step 6 (Comprehension Test)**: Spawn the `egm-comprehension`
         subagent directly (not the synthesizer) on `FeatureRange` &
         `DetailedRange` → write its complete result to
-        `comprehension_report.md`.
+        `docs/review/comprehension_report.md`.
     *   **Step 7 (Critic Review)**: Spawn `egm-synthesizer` (or direct
         subagents) with `Reviewers: [egm-design, egm-structural, egm-style]` on
-        `FeatureRange` → write `critic_report.md`.
+        `FeatureRange` → write `docs/review/critic_report.md`.
     *   **Step 8 (Intermediate Zoom Out)**: Spawn `egm-synthesizer` (or direct
         subagent) with `Reviewers: [egm-zoom-out]` on `full file` → write
-        `intermediate_zoom_out_report.md`.
+        `docs/review/intermediate_zoom_out_report.md`.
     *   **Step 9 (Implementation Readiness Test)**: Spawn `egm-synthesizer` (or
         direct subagents) with `Reviewers: [egm-implementation-readiness,
         egm-codebase-details, egm-style]` on `DetailedRange` → write
-        `implementation_readiness_report.md`.
+        `docs/review/implementation_readiness_report.md`.
 2.  **Cross-Stage Synthesis & Deduplication**:
     *   Collect all findings across the 5 stage reports.
     *   Consolidate observations into actionable tasks by priority (🔴 Blocker, 🟡
         Major, 🟢 Nit).
     *   Build a Traceability Matrix mapping raw findings to consolidated action
         items.
-3.  **Deliverable Delivery**: Write to `consolidated_review_report.md` using
-    your file-writing tool.
+3.  **Deliverable Delivery**: Write to `docs/review/consolidated_review_report.md` using
+    your file-writing tool (creating `docs/review/` if needed; never in the project root directory).
 4.  **Notify User**: Output a concise chat notification pointing to
-    `consolidated_review_report.md` (give its path).
+    `docs/review/consolidated_review_report.md` (give its path).
 
 ### Subflow: Zoom Out Review
 
@@ -315,17 +313,17 @@ plain chat):
     specialized `egm-zoom-out` subagent at `agents/zoom_out.md`) on `full file`
     applying `resources/document_standards/zoom-out-standard.md`. When running
     as Step 8 (Intermediate Zoom Out), include `zoom_out_report.md` path in
-    context and focus on additions/mitigations from Comprehension and Critic
+    context (located at `docs/review/zoom_out_report.md`) and focus on additions/mitigations from Comprehension and Critic
     stages.
     In both Stage 5 and Stage 8, pass `GoldfishContext`.
-2.  **Delivery**: Write findings to `zoom_out_report.md` (Stage 5) or
-    `intermediate_zoom_out_report.md` (Stage 8) using your file-writing tool.
+2.  **Delivery**: Write findings to `docs/review/zoom_out_report.md` (Stage 5) or
+    `docs/review/intermediate_zoom_out_report.md` (Stage 8) using your file-writing tool (creating `docs/review/` if needed; never in the project root directory).
 3.  **Notify User (No Chat Dumps)**: Notify user that findings are written to
-    the report file (give its path).
+    the report file (give its path: `docs/review/zoom_out_report.md` or `docs/review/intermediate_zoom_out_report.md`).
 4.  **Checkpoint Gate**: Present the tri-state gate following the Checkpoint
     Gate Protocol:
     *   **Stage 5**: Question: `"Stage 5 (Initial Zoom Out Review) completed.
-        Findings written to zoom_out_report.md. How would you like to
+        Findings written to docs/review/zoom_out_report.md. How would you like to
         proceed?"`, Option 0: `"Proceed to next stage: Stage 6 (Comprehension
         Test)"`.
     *   **Stage 8 (Feature Spec Gates Only)**: Question: `"Stage 8 (Intermediate
@@ -334,7 +332,7 @@ plain chat):
         implementation planning"`.
     *   **Stage 8 (Interactive Full Flow)**: Question: `"Stage 8 (Intermediate
         Zoom Out) completed. Findings written to
-        intermediate_zoom_out_report.md. How would you like to proceed?"`,
+        docs/review/intermediate_zoom_out_report.md. How would you like to proceed?"`,
         Option 0: `"Proceed to next stage: Stage 9 (Implementation Readiness
         Test)"`.
     *   All cases provide Option 1: `"I will update doc first (pause session;
@@ -350,14 +348,14 @@ plain chat):
     not detail. Do not apply `re-implementation-standard.md`: it asks for
     code-level detail, which the Zoom Out standard forbids in `FeatureRange`.
 2.  **Delivery**: Write the complete reviewer result to
-    `comprehension_report.md` using your file-writing tool. Start with the two
+    `docs/review/comprehension_report.md` using your file-writing tool (creating `docs/review/` if needed; never in the project root directory). Start with the two
     paraphrase headings verbatim, then the findings. Keep the paraphrase when
     there are no findings.
 3.  **Notify User (No Chat Dumps)**: Notify user that findings are written to
-    `comprehension_report.md` (give its path).
+    `docs/review/comprehension_report.md` (give its path).
 4.  **Checkpoint Gate**: Present the Stage 6 tri-state gate:
     *   Question: `"Stage 6 (Comprehension Test) completed. Findings written to
-        comprehension_report.md. How would you like to proceed?"`
+        docs/review/comprehension_report.md. How would you like to proceed?"`
     *   Option 0: `"Proceed to next stage: Stage 7 (Critic Review)"`
     *   Option 1: `"I will update doc first (pause session; notify me in chat
         when edits are complete to re-run)"`
@@ -370,10 +368,10 @@ plain chat):
     standards `{"egm-design": "feature-spec-standard", "egm-structural":
     "feature-spec-standard"}`, and `GoldfishContext`.
 2.  **Notify User (No Chat Dumps)**: Notify user that findings are written to
-    `critic_report.md` (give its path).
+    `docs/review/critic_report.md` (give its path).
 3.  **Checkpoint Gate**: Present the Stage 7 gate:
     *   Question: `"Stage 7 (Critic Review) completed. Findings written to
-        critic_report.md. How would you like to proceed?"`
+        docs/review/critic_report.md. How would you like to proceed?"`
     *   Option 0: `"Proceed to next stage: Stage 8 (Intermediate Zoom Out
         Review)"`
     *   Option 1: `"Resolve findings with agent (evaluate findings, propose
@@ -383,8 +381,8 @@ plain chat):
     *   Option 3: `"Pause Review (save progress and exit)"`
 4.  **Remediation & Resolution (Option 1)**:
     *   Invoke `egm-resolve` in the primary Elephant context on `FeatureRange`,
-        passing findings from `critic_report.md` (or
-        `goldfish_review_report.md`).
+        passing findings from `docs/review/critic_report.md` (or
+        `docs/review/goldfish_review_report.md`).
     *   Execute approved fixes directly on `TargetFile` using file editing
         tools.
     *   After fixes are applied, re-read `TargetFile` to recalculate line
@@ -399,10 +397,10 @@ plain chat):
     "egm-codebase-details": "implementation-readiness-standard"}`, and
     `GoldfishContext`.
 2.  **Notify User (No Chat Dumps)**: Notify user that findings are written to
-    `implementation_readiness_report.md` (give its path).
+    `docs/review/implementation_readiness_report.md` (give its path).
 3.  **Terminal Checkpoint Gate**: Present the Stage 9 terminal gate:
     *   Question: `"Stage 9 (Implementation Readiness Test) completed. Report
-        written to implementation_readiness_report.md. How would you like to
+        written to docs/review/implementation_readiness_report.md. How would you like to
         proceed?"`
     *   Option 0: `"Conclude review and finalize document"`
     *   Option 1: `"Resolve findings with agent (evaluate findings, propose
@@ -412,10 +410,23 @@ plain chat):
     *   Option 3: `"Pause Review (save progress and exit)"`
 4.  **Remediation & Resolution (Option 1)**:
     *   Invoke `egm-resolve` in the primary Elephant context on `DetailedRange`,
-        passing findings from `implementation_readiness_report.md` (or
-        `goldfish_review_report.md`).
+        passing findings from `docs/review/implementation_readiness_report.md` (or
+        `docs/review/goldfish_review_report.md`).
     *   Execute approved fixes directly on `TargetFile` using file editing
         tools.
     *   After fixes are applied, re-read `TargetFile` to recalculate line
         bounds, and conclude the review session (or re-run Stage 9, max 1
         re-audit).
+
+### Subflow: Post-Implementation Cleanup (Automated Lifecycle)
+
+Once all implementation tasks defined in the reviewed design document have been fully implemented, verified, and approved:
+1.  **Automatic Artifact Deletion**: The agent must automatically delete all 5 stage review markdown reports and any consolidated review artifacts:
+    *   `docs/review/zoom_out_report.md`
+    *   `docs/review/comprehension_report.md`
+    *   `docs/review/critic_report.md`
+    *   `docs/review/intermediate_zoom_out_report.md`
+    *   `docs/review/implementation_readiness_report.md`
+    *   `docs/review/consolidated_review_report.md`
+    *   `docs/review/goldfish_review_report.md`
+2.  **Directory Cleanup**: Automatically remove the `docs/review/` directory itself once empty of review files.

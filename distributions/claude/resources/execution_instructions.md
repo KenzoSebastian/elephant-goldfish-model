@@ -35,3 +35,15 @@
     to the user in plain text, point out the contradiction, and ask for
     resolution. You are strictly forbidden from planning or executing any
     file-writing/editing tool in the same turn as you discover a contradiction.
+*   **All Markdown Artifacts Inside `docs/` (MANDATORY)**: You are **STRICTLY
+    FORBIDDEN** from creating, writing, or placing any markdown (`.md`) files in
+    the project root directory. All generated artifacts must reside in
+    appropriate subfolders under `docs/` (e.g., `docs/brief/`, `docs/designs/`,
+    `docs/review/`, `docs/drift/`).
+*   **Automated Post-Implementation Review Cleanup (MANDATORY)**: Review report
+    markdown files (`docs/review/*.md`) and the `docs/review/` directory itself
+    are strictly ephemeral. Once the reviewed design/plan has been fully
+    implemented, verified, and approved (or when the implementation phase
+    concludes), the agent **MUST** automatically delete all review report files
+    and remove the `docs/review/` directory without requiring manual cleanup
+    prompts from the user.

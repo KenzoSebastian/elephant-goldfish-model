@@ -17,6 +17,11 @@ against the invoked skill directory. Pass absolute file paths to each child.
 This path mapping does not depend on variable substitution in Markdown.
 
 Keep drafting, synthesis, remediation, and report writes in the parent.
+Never write any markdown (.md) artifacts in the project root directory; all EGM outputs must live in `docs/` (`docs/brief/`, `docs/designs/`, `docs/review/`, `docs/drift/`).
+Always write brainstorming concept briefs to `docs/brief/concepts_brief.md` in the target project, never in the project root directory.
+Always write design drafts and specifications to `docs/designs/` in the target project, never in the project root directory.
+Always write review reports (`zoom_out_report.md`, `comprehension_report.md`, `critic_report.md`, `intermediate_zoom_out_report.md`, `implementation_readiness_report.md`, `consolidated_review_report.md`, `goldfish_review_report.md`) to `docs/review/` in the target project, never in the project root directory. Once the reviewed design has been fully implemented, verified, and approved, automatically delete all review report markdown files and remove the `docs/review/` directory.
+Always write drift reports to `docs/drift/{YYYY-MM-DD}_DRIFT_REPORT.md` in the target project, never in the project root directory.
 Use direct Task dispatch to the registered EGM reviewer types.
 Start a new task for every independent reviewer. Never resume a reviewer.
 Supply EGM_ROOT, the target and scope, persona and standard paths, and only
@@ -27,7 +32,7 @@ generic child. Their native adapters are not included in this experiment.
 
 Wait for every reviewer completion before advancing the stage.
 Write each completed stage report before dispatching the next stage.
-For Step 8, pass the absolute path of the existing zoom_out_report.md to the
+For Step 8, pass the absolute path of the existing docs/review/zoom_out_report.md to the
 reviewer. If the report is missing, stop the review.
 Keep the canonical stage order and human approval gates.
 If a reviewer cannot start, read required files, or finish, stop the stage.

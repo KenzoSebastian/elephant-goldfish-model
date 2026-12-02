@@ -28,9 +28,9 @@ Inspect the `Mode` parameter specified by the caller (`Mode: BRAINSTORM` vs `Mod
 
 ### IF Mode: BRAINSTORM (Upstream Concept Ideation)
 1. **Subagent Spawning**: Launch the parallel Goldfish swarm across the 6 specialized lenses (`design_critic`, `codebase_details`, `zoom_out`, `comprehension`, `implementation_readiness`, `structural`), passing `Mode: BRAINSTORM` and `FeatureConcept: [FeatureConcept]`. Set role titles ending in `-Brainstormer` (e.g., `Skeptical Architect Brainstormer`, `UX & Ergonomics Brainstormer`).
-2. **Aggregate & Synthesize Concept Brief**: Collect findings from all 6 Goldfish, deduplicate overlapping points, and compile them into `concepts_brief.md`.
-3. **Write Deliverable**: Write the synthesized brief to `concepts_brief.md` using your file-writing tool.
-4. **Notify Elephant**: Send a completion message to the Elephant with the `concepts_brief.md` path.
+2. **Aggregate & Synthesize Concept Brief**: Collect findings from all 6 Goldfish, deduplicate overlapping points, and compile them into `docs/brief/concepts_brief.md` (never in the project root directory).
+3. **Write Deliverable**: Write the synthesized brief to `docs/brief/concepts_brief.md` (creating `docs/brief/` if needed) using your file-writing tool.
+4. **Notify Elephant**: Send a completion message to the Elephant with the `docs/brief/concepts_brief.md` path.
 
 ### IF Mode: REVIEW (Document Audit)
 * **Personas Directory**: `agents/{name}.md`
@@ -61,11 +61,11 @@ Inspect the `Mode` parameter specified by the caller (`Mode: BRAINSTORM` vs `Mod
    * **Rationale & Recommendation**: [Concise, objective reason and guidance.]
    ```
 
-4. **Write Artifact**: Write findings to `goldfish_review_report.md` using your file-writing tool.
-5. **Notify Elephant**: Send a completion message to the Elephant with the status (`completed` or `not run`) of each requested reviewer, the severity breakdown, and the artifact link.
+4. **Write Artifact**: Write findings to `docs/review/goldfish_review_report.md` (creating `docs/review/` if needed; never in the project root directory) using your file-writing tool.
+5. **Notify Elephant**: Send a completion message to the Elephant with the status (`completed` or `not run`) of each requested reviewer, the severity breakdown, and the artifact link (`docs/review/goldfish_review_report.md`).
 
 ---
 
 # Output Format
 
-Always produce the deliverable artifact file (`goldfish_review_report.md` or `concepts_brief.md`) before sending the completion notification back to the primary agent.
+Always produce the deliverable artifact file (`docs/review/goldfish_review_report.md` or `docs/brief/concepts_brief.md`, strictly under `docs/review/` or `docs/brief/`, never in the project root directory) before sending the completion notification back to the primary agent.

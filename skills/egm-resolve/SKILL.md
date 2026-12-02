@@ -84,7 +84,7 @@ Apply these rules:
 ### Step 3: Report Fixes
 
 Construct the final report and save it named
-`goldfish_review_report.md` in the working directory (or your harness's artifact directory, if it has one)
+`docs/review/goldfish_review_report.md` in the project's review directory (creating `docs/review/` if needed; NEVER in the project root directory)
 using your file-writing tool. Use this layout:
 
 ```markdown
@@ -113,10 +113,10 @@ If any finding is `ESCALATE`, list those findings first in the chat message.
 They need the user's knowledge, not only approval.
 
 Before proceeding, output a visible chat message to the user: *"I have compiled
-the audit findings into `goldfish_review_report.md`. Please review the findings there and choose how you would like to
+the audit findings into `docs/review/goldfish_review_report.md`. Please review the findings there and choose how you would like to
 proceed:
 
--   **Comment directly on the file**: Review `goldfish_review_report.md` in
+-   **Comment directly on the file**: Review `docs/review/goldfish_review_report.md` in
     chat or the file and leave comments/edits to approve, reject, or contest
     specific items.
 -   **Auto accept**: Reply "auto accept" to batch-apply all proposed fixes
@@ -185,3 +185,7 @@ Interpret the user's action/response as follows:
 3.  **Handoff**: Exit cleanly back to the caller (such as `egm-review-loop`)
     with the count of accepted fixes, contested items, escalated items,
     declined items, and remaining unaddressed issues.
+4.  **Post-Implementation Cleanup Requirement**: Remind the agent that once all
+    implementation tasks resulting from the reviewed design are fully implemented,
+    verified, and approved, all files in `docs/review/` and the `docs/review/`
+    directory itself must be deleted automatically.

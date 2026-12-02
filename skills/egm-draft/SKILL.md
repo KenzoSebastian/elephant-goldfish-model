@@ -23,9 +23,8 @@ the aligned problem and requirements from the brainstorm phase.
     execution instructions in `resources/execution_instructions.md`.
 2.  **Artifact-First Delivery (MANDATORY)**: You are **STRICTLY FORBIDDEN** from
     presenting large proposals, drafts, summaries, or plans directly in the chat
-    pane. You **MUST** write them directly to the working directory (or your
-    harness's artifact directory, if it has one) (`design_draft.md` or
-    `./design_draft.md`) using your file-writing tool and tell the user in chat
+    pane. Furthermore, you are **STRICTLY FORBIDDEN** from creating draft or review markdown files directly in the project root directory. You **MUST** write them directly to `docs/designs/design_draft.md` (or your
+    harness's artifact directory, if it has one; NEVER in the project root directory) using your file-writing tool and tell the user in chat
     the file path and ask for review. This applies to the Discussion Summary,
     Design Drafts, and all review reports.
 3.  **Plain-English Standard**: You **MUST** write all concepts briefs,
@@ -144,7 +143,7 @@ this strict generation order:
 2.  **Polymorphic Intake**: If omitted, discover context by checking sources in
     strict priority order:
     *   **Priority 1: Modern Ideation Brief (`concepts_brief.md`)**: Check for
-        `concepts_brief.md` in `./concepts_brief.md`, the conversation artifact
+        `concepts_brief.md` in `docs/brief/concepts_brief.md`, `./concepts_brief.md`, the conversation artifact
         directory, or `scratch/concepts_brief.md`. If found, ingest and parse
         the brief.
     *   **Priority 2: Discussion Summary (`discussion_summary.md`)**: If
@@ -175,12 +174,11 @@ this strict generation order:
 3.  **Focus**: Emphasize the *why* (the user need and business value) rather
     than the *how* (technical implementation).
 4.  **Write Draft Artifact (MANDATORY)**: Save this initial draft to
-    `design_draft.md` in the working directory (or your harness's artifact
-    directory, if it has one) using your file-writing tool.
+    `docs/designs/design_draft.md` (or your harness's artifact directory, if it has one; never in the project root directory) using your file-writing tool.
 5.  **Notify & Verify (No Chat Dumps)**: You are **STRICTLY FORBIDDEN** from
     printing the draft in the chat. Instead, notify the user in conversational
     chat text that Overview & Problem Statement has been drafted, provide a
-    clickable link or path to `design_draft.md`, and present the Section
+    clickable link or path to `docs/designs/design_draft.md`, and present the Section
     Approval Gate for `Overview & Goals`.
 
 ### Step 3: Draft Technical Plan
@@ -190,12 +188,12 @@ this strict generation order:
 2.  **Draft Plan**: Describe the proposed changes in clear prose. Identify new
     components, modified files, and API changes. Include text-based block
     diagrams (e.g., ASCII or Mermaid) to illustrate data flow.
-3.  **Update Draft Artifact (MANDATORY)**: Update `design_draft.md` to
+3.  **Update Draft Artifact (MANDATORY)**: Update `docs/designs/design_draft.md` to
     append/insert the "Technical Plan" section using your file-writing tool.
 4.  **Notify & Verify (No Chat Dumps)**: You are **STRICTLY FORBIDDEN** from
     printing the technical plan in the chat. Notify the user in conversational
     chat text that the Technical Plan has been added, provide a clickable link
-    or path to `design_draft.md`, and present the Section Approval Gate for
+    or path to `docs/designs/design_draft.md`, and present the Section Approval Gate for
     `Technical Plan`.
 
 ### Step 4: Draft Alternatives
@@ -211,13 +209,13 @@ this strict generation order:
     Document author decisions as `Rejected by author: [technical rationale]`.
     Do NOT state `Rejected by maintainer` unless quoting an upstream maintainer
     issue, discussion, or PR URL.
-4.  **Update Draft Artifact (MANDATORY)**: Update `design_draft.md` to
+4.  **Update Draft Artifact (MANDATORY)**: Update `docs/designs/design_draft.md` to
     append/insert the "Alternatives Considered" section using your file-writing
     tool.
 5.  **Notify & Verify (No Chat Dumps)**: You are **STRICTLY FORBIDDEN** from
     printing the alternatives in the chat. Notify the user in conversational
     chat text that the Alternatives section has been added, provide a clickable
-    link or path to `design_draft.md`, and present the Section Approval Gate for
+    link or path to `docs/designs/design_draft.md`, and present the Section Approval Gate for
     `Alternatives Considered`.
 
 ### Step 5: Draft Implementation
@@ -240,13 +238,13 @@ any impactful decisions. Follow these guidelines:
     intra-package and sibling documentation links.
 5.  **NO CODE**: Do not generate actual implementation code in this design
     draft. Pseudocode, APIs, or schemas are allowed.
-6.  **Update Draft Artifact (MANDATORY)**: Update `design_draft.md` to
+6.  **Update Draft Artifact (MANDATORY)**: Update `docs/designs/design_draft.md` to
     append/insert this "Detailed Implementation" section using your file-writing
     tool.
 7.  **Notify & Verify (No Chat Dumps)**: You are **STRICTLY FORBIDDEN** from
     printing the implementation plan in the chat. Notify the user in
     conversational chat text that the Detailed Implementation Plan has been
-    added, provide a clickable link or path to `design_draft.md`, and present
+    added, provide a clickable link or path to `docs/designs/design_draft.md`, and present
     the Section Approval Gate for `Detailed Implementation`.
 
 ### Step 6: Write Design Document Finalization
@@ -306,9 +304,9 @@ strictly:
 3.  **Update Sitemap**: If `<DESIGN_DIR>/SITEMAP.md` exists, register the new
     design in it (Link, Date, Author, Components, Description).
 
-4.  **Write doc**: Once finalized, write the contents of `design_draft.md` to
+4.  **Write doc**: Once finalized, write the contents of `docs/designs/design_draft.md` to
     the designated destination file at `<DESIGN_DIR>/<FEATURE>.md` using your
-    file-writing tool. Follow the [template](references/design_doc.md) for final
+    file-writing tool, and clean up/remove `docs/designs/design_draft.md`. Follow the [template](references/design_doc.md) for final
     structure if any adjustments are needed.
 
 5.  **Clean Formatting**: Ensure clean standard Markdown formatting, valid table

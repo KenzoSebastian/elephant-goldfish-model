@@ -144,7 +144,7 @@ file` mode is specified, confirm full-file line bounds).
     to the **`egm-resolve`** workflow.
 2.  Execute the resolution workflow in the primary Elephant context:
     *   Categorize findings into `CONTEST` vs. `PROPOSE FIX`.
-    *   Save `goldfish_review_report.md` with your file-writing tool.
+    *   Save `docs/review/goldfish_review_report.md` with your file-writing tool (creating `docs/review/` if needed; never in the project root directory).
     *   Present the interactive decision gate (Auto accept, Continue, Interactive
         breakdown).
     *   Apply approved text repairs to `TargetFile` using your file-editing tool.
@@ -192,3 +192,4 @@ halt):
     loop has completed after [N] rounds ([converged | accepted at cap | halted]).
 Open findings are in the report. Would you like to proceed to
     the next stage, or do you have any final questions?"*
+*   **Post-Implementation Cleanup Requirement**: Once all approved remediations and tasks are fully implemented, verified, and approved, all review reports in `docs/review/` and the `docs/review/` directory itself must be deleted automatically.

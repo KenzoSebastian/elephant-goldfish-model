@@ -44,8 +44,8 @@ implement the specifications described by those designs or READMEs.
 
 4.  **Report**: Produce a single report listing all discrepancies found.
 
-    *   Append the analysis for each file to `{YYYY-MM-DD}_DRIFT_REPORT.md`
-        using your file-writing tool.
+    *   Append the analysis for each file to `docs/drift/{YYYY-MM-DD}_DRIFT_REPORT.md`
+        using your file-writing tool (creating `docs/drift/` if needed; never in the project root directory).
     *   Strict Format:
 
         ```markdown

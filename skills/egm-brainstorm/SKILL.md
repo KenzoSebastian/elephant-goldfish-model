@@ -39,10 +39,10 @@ If your harness has no subagent tool, stop and tell the user: a review in the sa
 
 1.  **Artifact-First Delivery (MANDATORY)**: You are **STRICTLY FORBIDDEN** from
     presenting large proposals, drafts, brainstorm summaries, or briefs directly
-    in the chat pane. You **MUST** write/update them directly to a file (e.g.,
-    `./concepts_brief.md` in the working directory or your harness's artifact
-    directory, if it has one) using your file-writing tool and notify the user
-    in the chat with a clean link to the file.
+    in the chat pane. You **MUST** write/update them directly to the project's
+    brief folder at `docs/brief/concepts_brief.md` (NEVER in the project root directory)
+    using your file-writing tool and notify the user in the chat with a clean link
+    to the file.
 2.  **Multi-Turn Open-Ended Clarification & Readiness Gate**: You **MUST** drill
     down into the concept through open-ended plain-text questions across
     multiple chat turns until the problem statement and boundaries are
@@ -173,8 +173,8 @@ If your harness has no subagent tool, stop and tell the user: a review in the sa
 3.  **Deduplication**: Collect the raw findings from the Goldfish reviewers,
     deduplicate overlapping points, and format them into a cohesive analysis.
 4.  **Write/Update Artifact**: Format and write the synthesized brief to
-    `concepts_brief.md` in the working directory (or your harness's artifact
-    directory, if it has one) using your file-writing tool.
+    `docs/brief/concepts_brief.md` in the project directory (never in the root directory)
+    using your file-writing tool. Create `docs/brief/` if it does not already exist.
 
 The `concepts_brief.md` artifact follows this structure:
 
