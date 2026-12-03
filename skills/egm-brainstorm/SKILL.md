@@ -43,22 +43,26 @@ If your harness has no subagent tool, stop and tell the user: a review in the sa
     brief folder at `docs/brief/concepts_brief.md` (NEVER in the project root directory)
     using your file-writing tool and notify the user in the chat with a clean link
     to the file.
-2.  **Multi-Turn Open-Ended Clarification & Readiness Gate**: You **MUST** drill
-    down into the concept through open-ended plain-text questions across
-    multiple chat turns until the problem statement and boundaries are
-    thoroughly clear. You **MUST NOT** spawn subagents until the user explicitly
-    confirms readiness after reviewing the anchored working hypothesis. You are
-    **STRICTLY FORBIDDEN** from using structured question tools (`ask_question`)
-    or supplying pre-canned multiple-choice candidate answers during open-ended
-    questioning.
+2.  **Interactive One-by-One Clarification & Readiness Gate**: You **MUST** drill
+    down into the concept one question at a time until the problem statement
+    and boundaries are thoroughly clear. You **MUST NOT** spawn subagents until
+    the user explicitly confirms readiness after reviewing the anchored working
+    hypothesis. Present each clarifying question via your harness's structured
+    interactive question tool (such as `ask_question` with `len(questions) == 1`,
+    falling back to plain chat only if your harness lacks one) using clear,
+    practical options plus free-text ("Other") input—phrased in plain,
+    easy-to-understand Bahasa Indonesia (use simple everyday analogies /
+    *perumpamaan* whenever explaining a complex concept or trade-off).
 3.  **Parallel Goldfish Reviews**: You **MUST** evaluate the feature concept
     across specialized Goldfish lenses simultaneously to prevent sequential bias
     and maximize critique breadth.
-4.  **Bahasa Indonesia Standard**: You **MUST** write all concepts briefs, RFC
-    summaries, and communications in simple, direct, jargon-free **Bahasa Indonesia**
-    (technical terms, code identifiers, and file paths may remain in English where
-    more precise). Explain technical mechanisms directly. Do not summarize away substance or
-    rely on buzzwords. Do not use ungrounded promotional adjectives (e.g.,
+4.  **Bahasa Indonesia, Plain Language & Analogies Standard**: You **MUST** write
+    all concepts briefs, RFC summaries, and communications in simple, direct,
+    easy-to-understand **Bahasa Indonesia** without overwhelming the user with
+    raw technical jargon. Whenever asking questions or explaining tricky ideas,
+    add short everyday **analogies (*perumpamaan*)** and explain practical impact
+    first (technical terms, code identifiers, and file paths may remain in
+    English where helpful). Do not use ungrounded promotional adjectives (e.g.,
     *seamless*, *robust*, *blazingly fast*) or decorative adverbs (e.g.,
     *seamlessly*, *effortlessly*, *literally*, *drastically*, *obviously*).
 5.  **Default to Stress-Testing**: Never agree by default. Your primary
@@ -107,22 +111,21 @@ If your harness has no subagent tool, stop and tell the user: a review in the sa
     feature idea or concept prompt. If missing, prompt the user to describe what
     they want to brainstorm. Resolve the brief's `Author` from `git config user.name`,
     then `GIT_AUTHOR_NAME`; if neither is set, ask in chat.
-2.  **Iterative Problem Drilling (Multi-Turn Chat)**: Do **NOT** rush into
-    launching subagents after a single response. Continue asking targeted,
-    open-ended clarifying questions across multiple chat turns as needed until
-    the problem statement, constraints, and target behavior are thoroughly
-    defined. Do NOT use structured question tools (`ask_question`) and do NOT
-    provide candidate multiple-choice options during problem exploration. Ask
-    open-ended questions directly in chat:
+2.  **Iterative Problem Drilling (One Interactive Question at a Time)**: Do
+    **NOT** rush into launching subagents after a single response. Continue
+    asking targeted clarifying questions **one question per turn** using your
+    harness's interactive question tool (such as `ask_question` with
+    `len(questions) == 1`, or plain chat only if unavailable) until the problem
+    statement, constraints, and target behavior are thoroughly clear. Phrase each
+    question and option in plain, everyday Bahasa Indonesia (avoid dense
+    jargon; include a short everyday analogy/*perumpamaan* when explaining tricky
+    trade-offs):
 
-    *   *What specific problem, bottleneck, or pain point does this solve?*
-    *   *Who or what system will consume this feature, and under what
-        SLAs/invariants?*
-    *   *What are the hard non-negotiable constraints (e.g., zero false
-        positives, offline operation, specific platform/dialect)?*
-    *   *What are the edge cases or out-of-scope boundaries?*
-    *   *How is this issue dealt with today? Why doesn't that work?*
-    *   *How is success going to be measured?*
+    *   *Masalah utama apa yang paling terasa sekarang dan kenapa cara sekarang belum beres?*
+    *   *Siapa saja yang nanti memakai fitur ini, dan kondisi apa yang haram terjadi?*
+    *   *Apakah ada batasan wajib (misal tetap jalan saat offline, tidak boleh dobel potong saldo, dsb.)?*
+    *   *Kasus aneh atau hal apa saja yang sengaja tidak dimasukkan dulu di versi ini?*
+    *   *Tanda fitur ini dianggap sukses bagi pengguna seperti apa?*
 
 3.  **Readiness Checkpoint Gate (Single-Select)**: Once a clear foundation is
     established, summarize the anchored working hypothesis in 2-3 sentences.
@@ -210,11 +213,15 @@ these into Alternatives Considered and has no other source for them.]
 
 ### Step 3: Interactive Iteration & Refinement Loop
 
-1.  **Notify & Highlight (No Chat Dumps)**: Notify the user in chat that
-    `concepts_brief.md` has been updated (give its path). Highlight 2-3 key
-    objections or open risks raised by the Goldfish reviewers.
-2.  **Iterate**: Ask the user how they wish to address the Goldfish objections
-    (e.g., pivoting the approach, narrowing scope, or adding constraints).
+1.  **Notify & Highlight (Plain Language + Analogy)**: Notify the user in
+    chat that `concepts_brief.md` has been updated (give its path). Highlight
+    2-3 key objections or open risks raised by the Goldfish reviewers in
+    plain, everyday Bahasa Indonesia (use a short everyday analogy/*perumpamaan*
+    when a risk is technical or abstract).
+2.  **Iterate (One Interactive Question at a Time)**: Ask the user how they wish
+    to address the top objections one at a time via your harness's interactive
+    question tool (such as `ask_question` with `len(questions) == 1`, or plain
+    chat only if unavailable).
 3.  **Loop Back**: Repeat Steps 1 and 2 to re-run or update the Goldfish
     analysis until the concept has survived scrutiny and the user is satisfied.
 

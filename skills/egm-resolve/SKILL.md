@@ -112,26 +112,23 @@ using your file-writing tool. Use this layout:
 If any finding is `ESCALATE`, list those findings first in the chat message.
 They need the user's knowledge, not only approval.
 
-Before proceeding, output a visible chat message to the user: *"I have compiled
-the audit findings into `docs/review/goldfish_review_report.md`. Please review the findings there and choose how you would like to
-proceed:
+Before proceeding, explain the key findings in **plain, everyday Bahasa
+Indonesia** (avoid heavy jargon; use short everyday analogies / *perumpamaan* when
+a technical risk is abstract) and present the decision gate via your harness's
+structured interactive question tool (such as `ask_question` with
+`len(questions) == 1` and action-oriented choices—or output the choices in plain
+chat **only** if your harness lacks an interactive question tool) after noting
+that the detailed report is saved at `docs/review/goldfish_review_report.md`:
 
--   **Comment directly on the file**: Review `docs/review/goldfish_review_report.md` in
-    chat or the file and leave comments/edits to approve, reject, or contest
-    specific items.
--   **Auto accept**: Reply "auto accept" to batch-apply all proposed fixes
-    (skipping contested items).
--   **Continue to next phase**: Reply "continue" or "no changes" to proceed
-    without applying fixes.
--   **Interactive breakdown**: Reply "interactive breakdown" for a guided,
-    item-by-item walkthrough in chat with detailed explanations for each
-    proposed edit or contested finding before making decisions.
--   **Custom instruction / Wildcard request**: Reply with any custom
-    instruction, question, or out-of-band request."*
-
-You **MUST** immediately yield active execution by calling **zero tools** in
-this turn payload. You must stop execution and go idle, waiting for the human
-developer to comment on/edit the artifact or reply in the chat.
+-   **Auto accept**: Terapkan semua saran perbaikan (`PROPOSE FIX`) sekaligus
+    (temuan `CONTEST` dilewati).
+-   **Bahas satu per satu (`Interactive breakdown`)**: Jelaskan tiap temuan dalam
+    bahasa sederhana (+ perumpamaan bila perlu) dan putuskan satu-satu lewat
+    pertanyaan interaktif.
+-   **Lanjut tanpa ubah dokumen (`Continue`)**: Lanjutkan ke tahap berikutnya
+    tanpa menerapkan perbaikan otomatis.
+-   **Komentar / instruksi custom**: Pilih `Other` atau balas dengan arahan
+    khusus / edit langsung di `docs/review/goldfish_review_report.md`.
 
 Interpret the user's action/response as follows:
 
@@ -157,15 +154,15 @@ Interpret the user's action/response as follows:
         * **Proposed Edit:** [Precise replacement text or deletion note]
         ```
 
-        Then prompt the user in chat for their decision on this item (calling
-        **zero tools** and going idle):
+        Then prompt the user for their decision on this **single** item using
+        your harness's interactive question tool (such as `ask_question` with
+        `len(questions) == 1`—or plain chat only if unavailable), phrasing the
+        impact in easy-to-understand Bahasa Indonesia (with a simple everyday
+        analogy / *perumpamaan* if the issue is technical):
 
-        *   If `PROPOSE FIX`: Ask the user to reply with **Accept proposed
-            fix**, **Skip / ignore**, or **Discuss**.
-        *   If `CONTEST`: Ask the user to reply with **Skip / agree with
-            contest**, **Overrule contest (propose fix)**, or **Discuss**.
-        *   If `ESCALATE`: Ask the user to reply with **Confirm (no change)**,
-            **Add the fact to the document**, or **Discuss**.
+        *   If `PROPOSE FIX`: Options **Terima saran perbaikan**, **Lewati / abaikan**, or **Diskusi lebih lanjut**.
+        *   If `CONTEST`: Options **Setuju lewati (tolak temuan)**, **Tetap wajib diperbaiki**, or **Diskusi lebih lanjut**.
+        *   If `ESCALATE`: Options **Konfirmasi aman (tidak perlu diubah)**, **Tambahkan aturan ini ke dokumen**, or **Diskusi lebih lanjut**.
 
     2.  Record the user's decisions in an internal memory checklist (e.g., *Item
         1: Accepted*, *Item 2: Ignored*, *Item 3: Overruled*). **Do NOT call any
