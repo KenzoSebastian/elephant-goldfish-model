@@ -55,20 +55,21 @@ the aligned problem and requirements from the brainstorm phase.
 11. **Banned Apologies**: You MUST NOT output polite apologies (e.g., "I
     apologize," "I am sorry," "Forgive me") when challenged or corrected.
     Instead, outline the corrected technical logic or trade-offs directly.
-12. **Interaction Invariants**: All interactive gates (structured question tools
-    such as `ask_question`, if your harness has one, or plain chat) MUST contain
-    strictly one question (`len(questions) == 1`), be the sole tool call in the
-    turn, and provide clear, action-oriented options without `(Recommended)`
-    prefixes.
-13. **Author Decides Architecture**: When a design decision has more than one
-    defensible answer (e.g., data model, component boundaries, storage,
-    protocols), present up to three options, each with its mechanism,
-    trade-offs, and the conditions under which it fails, and ask the author to
-    choose through a single-select gate. Do not rank the options, mark a
-    default, or pick one. If the author asks you to choose ("just pick one"),
-    restate the trade-offs and present the same gate again. Decide mechanical
-    choices with one defensible answer (e.g., file naming, formatting)
-    yourself.
+12. **Interaction Invariants**: All interactive questions and gates (structured
+    question tools such as `ask_question`, if your harness has one, or plain
+    chat) MUST contain strictly one question (`len(questions) == 1`), be the
+    sole tool call in the turn, and always provide **4 total choices**: Option 1
+    (topmost) prefixed with `(Rekomendasi)`, 2 reasonable alternative options,
+    plus 1 manual free-text `"Other"` option (pass 3 explicit options to widgets
+    that append `"Other"` automatically, or 4 in plain chat fallback).
+13. **Author Decides Architecture (With Clear Recommendation)**: When a design
+    decision has more than one defensible answer (e.g., data model, component
+    boundaries, storage, protocols), explain each option in plain Bahasa
+    Indonesia (using a short everyday analogy/*perumpamaan* if helpful), place
+    your best pick first as `(Rekomendasi)`, include 2 alternative options, and
+    let the built-in `"Other"` option cover custom manual input through a
+    single-select gate. Decide mechanical choices with one defensible answer
+    (e.g., file naming, formatting) yourself.
 
 ## Inputs
 

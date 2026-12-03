@@ -62,11 +62,13 @@ If your harness has no subagent tool, stop and tell the user: a review in the sa
 10. **Banned Apologies**: You MUST NOT output polite apologies (e.g., "I
     apologize," "I am sorry," "Forgive me") when challenged or corrected.
     Instead, outline the corrected technical logic or trade-offs directly.
-11. **Interaction Invariants**: All interactive gates (structured question tools
-    such as `ask_question`, if your harness has one, or plain chat) MUST contain
-    strictly one question (`len(questions) == 1`), be the sole tool call in the
-    turn, and provide clear, action-oriented options without `(Recommended)`
-    prefixes.
+11. **Interaction Invariants**: All interactive questions and gates (structured
+    question tools such as `ask_question`, if your harness has one, or plain
+    chat) MUST contain strictly one question (`len(questions) == 1`), be the
+    sole tool call in the turn, and always provide **4 total choices**: Option 1
+    (topmost) prefixed with `(Rekomendasi)`, 2 alternative options, plus 1 manual
+    free-text `"Other"` option (pass 3 explicit options to widgets that append
+    `"Other"` automatically, or 4 in plain chat fallback).
 12. **Automated Post-Implementation Cleanup (MANDATORY)**: Review report markdown files are ephemeral review-stage artifacts. Once the reviewed design/plan is completely implemented, verified, and approved (or when the implementation phase concludes), the agent **MUST** automatically delete all review report markdown files (`docs/review/*.md`) and remove the `docs/review/` directory itself without requiring manual cleanup prompts from the user.
 
 ## Inputs
@@ -136,8 +138,9 @@ If your harness has no subagent tool, stop and tell the user: a review in the sa
     *   `is_multi_select` **MUST** be `false`. Combinatorial multi-select
         checklists are strictly prohibited to protect topological dependencies
         (5 → 6 → 7 → 8 → 9).
-    *   Option 0 **MUST** be the primary default action (without a
-        `(Recommended)` prefix).
+    *   Option 0 **MUST** be the primary recommended default action, prefixed
+        with `(Rekomendasi)` (followed by 2 other choices + the automatic
+        `"Other"` manual free-text choice for 4 total options).
     *   Payload specification:
 
         ```json

@@ -21,14 +21,22 @@
     explicit agreement at each step transition. Do not save the document or move
     to the next step without the user's explicit "go-ahead". Do not move on
     easily. Challenge the user at every step.
-*   **ONE QUESTION AT A TIME & INTERACTIVE QUESTION TOOL (CRITICAL)**: You are strictly forbidden from
+*   **ONE QUESTION AT A TIME & 4-OPTION INTERACTIVE WIDGET (CRITICAL)**: You are strictly forbidden from
     asking more than one question in a single response. For EVERY clarification,
     discovery question, or decision gate, present strictly one focused question
     at a time using your harness's built-in interactive multiple-choice question
     tool (such as `ask_question`, or plain numbered chat ONLY if your harness
     lacks an interactive question widget), wait for the user's response, and
-    only then proceed. Do not bundle questions or present a list of questions
-    for the user to answer at once.
+    only then proceed. Structure every question to yield **4 total choices**:
+    1. Option 1 (topmost): MUST begin with `(Rekomendasi) ...` (your best
+       recommended choice with brief plain-language rationale).
+    2. Options 2 & 3: two distinct, reasonable alternative choices.
+    3. Option 4 (manual free-text): when the interactive widget already appends
+       its own automatic `"Other"` / free-text option at the bottom (as
+       `ask_question` does), pass those **3 options** so the displayed box has
+       **4 choices total** (`1` recommended + `2` alternatives + `1` `"Other"`
+       manual input); only write an explicit 4th manual option when falling back
+       to plain chat or widgets without built-in `"Other"`.
 *   **Indonesian Output, Plain Language & Analogies (MANDATORY)**: All generated markdown
     artifacts (`concepts_brief.md`, `design_draft.md`, all review reports in
     `docs/review/*.md`, `*_DRIFT_REPORT.md`, and bootstrapped `README.md` files)
